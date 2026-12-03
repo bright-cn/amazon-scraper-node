@@ -4,7 +4,7 @@
 
 使用 Node.js 和 JavaScript 将 Amazon 商品、评论、卖家和搜索结果抓取为 JSON。无需 Product Advertising API 密钥，无需登录。基于 [Bright Data Amazon 爬虫工具 API](https://www.bright.cn/products/web-scraper/amazon?utm_source=github&utm_medium=referral&utm_content=amazon-scraper-node) 构建。新账户每月可获得 5,000 个免费额度。
 
-[![实时检查](https://github.com/bright-cn/amazon-scraper-node/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/amazon-scraper-node/actions/workflows/live.yml) [![最后验证](https://img.shields.io/badge/last%20verified-11%20Nov%202026-brightgreen)](https://github.com/bright-cn/amazon-scraper-node/actions/workflows/live.yml) <!-- verified: rewritten by the weekly run -->
+[![实时检查](https://github.com/bright-cn/amazon-scraper-node/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/amazon-scraper-node/actions/workflows/live.yml) [![最后验证](https://img.shields.io/badge/last%20verified-30%20Nov%202026-brightgreen)](https://github.com/bright-cn/amazon-scraper-node/actions/workflows/live.yml) <!-- verified: rewritten by the weekly run -->
 
 [快速开始](#如何使用-nodejs-抓取-amazon-商品数据) · [无需 PA-API](#无需-product-advertising-api-即可抓取-amazon) · [CLI](#批量-amazon-爬虫-cli) · [端点](#抓取-amazon-商品评论卖家和搜索结果) · [数据](#amazon-商品数据字段json) · [错误](#amazon-爬虫错误) · [MCP 和 Claude Code](#amazon-mcp-服务器和-claude-code-技能) · [免费额度](#这个-amazon-爬虫工具免费吗) · [文档](https://docs.brightdata.com/products/scrapers/amazon/introduction) · [支持](#支持)
 
@@ -104,7 +104,7 @@ Saved 2 of 2 products as JSON to amazon.json
 也可以导入它而不是直接运行，从而为每个 ASIN 获取 `ok` 和 `error`，而不是原始行。`scrape` 不会因为某个错误的 ASIN 而拒绝整个请求；读取 `product` 前请先检查 `ok`：
 
 ```javascript
-import { scrape } from "@brightdata/amazon-scraper-node";
+import { scrape } from "@brightdata/amazon-scraper";
 
 for (const outcome of await scrape(["B0CRMZHDG8", "B0ZZZZZZZZ"])) {
   if (outcome.ok) {
@@ -246,9 +246,9 @@ API 在 schema 中使用 `pii: true` 将其中 3 个字段标记为个人数据�
 
 <!-- fields:start -->
 <details>
-<summary>全部 122 个字段及其类型和描述</summary>
+<summary>全部 123 个字段，包含类型和描述</summary>
 
-每周通过 `client.datasets.amazonProducts.getMetadata()` 根据数据集 schema 重新生成，因此不会过时。商品只会携带适用于它的字段：示例文件包含这 122 个字段中的 97 个，另加 schema 中未列出的 `timestamp` 和 `input`。
+每周通过 `client.datasets.amazonProducts.getMetadata()` 根据数据集架构重新生成，因此绝不会过时。每个商品均包含适用于它的字段：示例文件包含这 123 个字段中的 97 个，另外还包含架构中未列出的 `timestamp` 和 `input`。
 
 | 字段 | 类型 | 描述 |
 | --- | --- | --- |
@@ -374,6 +374,7 @@ API 在 schema 中使用 `pii: true` 将其中 3 个字段标记为个人数据�
 | `buying_option_type` | 文本 | 购买选项类型 |
 | `amazon_checkout_promotion` | 对象 | 商品结账促销 |
 | `selected_format` | 文本 | 已选格式 |
+| `reviews_breakdown` | 数组 | 评论明细 |
 
 </details>
 <!-- fields:end -->
